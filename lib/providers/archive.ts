@@ -34,10 +34,18 @@ export const internetArchive: ProviderAdapter = {
     for (const doc of docs) {
       if (!/publicdomain|mark\/1\.0|zero\/1\.0/i.test(doc.licenseurl ?? '')) continue;
       const candidate = norm(String(doc.title ?? ''));
-      const titleMatch = candidate === wanted || candidate.includes(wanted) || wanted.includes(candidate);
-      if (!titleMatch) continue;
-      const yearMatch = !year || !doc.year || Math.abs(Number(doc.year) - year) <= 1;
-      const confidence = (candidate === wanted ? 0.6 : 0.4) + (yearMatch ? 0.3 : 0) + (doc.year && year ? 0.1 : 0);
+      const wantedWords = wanted.split(' ').length;
+      const candWords = candidate.split(' ').length;
+      const exact = candidate === wanted;
+      // A loose substring match attached the wrong film to a page in testing ("The General" pulled a
+      // short called "Medal for the General" and a congressional hearing). Require the whole title as
+      // a phrase and no more than two extra words, and demand the year unless the title is exact.
+      const phrase = (` ${candidate} `).includes(` ${wanted} `) && candWords <= wantedWords + 2;
+      if (!exact && !phrase) continue;
+      const docYear = doc.year ? Number(doc.year) : null;
+      const yearMatch = year ? (docYear !== null ? Math.abs(docYear - year) <= 1 : exact) : true;
+      if (!yearMatch) continue;
+      const confidence = (exact ? 0.6 : 0.4) + (docYear !== null && year ? 0.3 : 0);
       if (confidence < 0.5) continue;
 
       const pageUrl = `https://archive.org/details/${doc.identifier}`;
