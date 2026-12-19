@@ -8,12 +8,21 @@ import type { MetaQuery, MetaRecord } from './types';
 
 const UA = 'MOVIXA/0.1 (Arabic film catalogue; contact: admin@movixa.local)';
 
-async function json(url: string): Promise<any | null> {
+async function json(url: string, attempt = 0): Promise<any | null> {
   try {
     const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json' }, cache: 'no-store' });
+    // Wikidata throttles bursts with 429 and transient 5xx: back off instead of reporting "no match".
+    if ((res.status === 429 || res.status >= 500) && attempt < 3) {
+      await new Promise((r) => setTimeout(r, 800 * (attempt + 1)));
+      return json(url, attempt + 1);
+    }
     if (!res.ok) return null;
     return await res.json();
   } catch {
+    if (attempt < 3) {
+      await new Promise((r) => setTimeout(r, 800 * (attempt + 1)));
+      return json(url, attempt + 1);
+    }
     return null;
   }
 }
@@ -58,7 +67,13 @@ async function wikidata(q: MetaQuery): Promise<MetaRecord | null> {
     const desc = arOverview ?? '';
     const kindOk = /فيلم|مسلسل|مسلسلة|برنامج|عمل/.test(desc);
     const yearInDesc = q.year ? new RegExp(`(^|[^0-9])${q.year}([^0-9]|$)`).test(desc) : true;
-    if (arTitle && kindOk && yearInDesc) {
+    // A Wikidata search can land on a different work with a similar name. Two independent anchors
+    // guard against that: the description must name a film or series, and either the description
+    // carries our year, or the item's English Wikipedia article title matches the work exactly.
+    const norm = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const enTitle: string | undefined = e?.sitelinks?.enwiki?.title;
+    const exactArticle = enTitle ? norm(enTitle) === norm(q.originalTitle || q.title) : false;
+    if (arTitle && kindOk && (yearInDesc || exactArticle)) {
       const arWiki = e?.sitelinks?.arwiki?.title;
       return {
         arTitle,
