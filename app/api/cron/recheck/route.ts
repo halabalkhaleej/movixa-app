@@ -21,20 +21,24 @@ export async function POST(req: Request) {
   const brokenIds: string[] = [];
   for (const row of rows) {
     const r = await verifySource(row.url, row.license_basis as LicenseBasis, row.license_note ?? undefined);
+    // One failed probe is often a slow or rate-limited host, not a dead source: only demote after
+    // two consecutive failures, and put a source straight back on the first success.
+    const streak = (row as SourceRow & { fail_streak?: number }).fail_streak ?? 0;
+    const nextStreak = r.ok ? 0 : streak + 1;
+    const status = r.ok ? 'ok' : nextStreak >= 2 ? 'broken' : row.status;
     db()
       .prepare(
         `UPDATE sources SET status=?, http_status=?, content_type=?, latency_ms=?, quality=?, rank=?, last_error=?,
-         last_checked_at=datetime('now') WHERE id=?`
+         fail_streak=?, last_checked_at=datetime('now') WHERE id=?`
       )
-      .run(r.ok ? 'ok' : 'broken', r.httpStatus ?? null, r.contentType ?? null, r.latencyMs ?? null, r.quality ?? null, r.rank, r.error ?? null, row.id);
+      .run(status, r.httpStatus ?? null, r.contentType ?? null, r.latencyMs ?? null, r.quality ?? null, r.rank, r.error ?? null, nextStreak, row.id);
     db()
       .prepare('INSERT INTO source_checks (source_id, ok, http_status, latency_ms, error) VALUES (?,?,?,?,?)')
       .run(row.id, r.ok ? 1 : 0, r.httpStatus ?? null, r.latencyMs ?? null, r.error ?? null);
-    if (r.ok) ok++;
-    else {
+    if (status === 'broken') {
       broken++;
       brokenIds.push(row.id);
-    }
+    } else ok++;
   }
   // The verdicts only matter if they survive a redeploy: mirror the set to Postgres.
   const persisted = await persistSources();
