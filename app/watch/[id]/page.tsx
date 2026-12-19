@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 import WatchClient, { type WatchData } from '@/components/WatchClient';
 import { getTitle, poster } from '@/lib/catalog';
 import { asset } from '@/lib/asset';
-import { db } from '@/lib/db';
+import { db, hydrateSources } from '@/lib/db';
 import type { PlaySource } from '@/components/Player';
 
 export const dynamic = 'force-dynamic';
@@ -48,6 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function WatchPage({ params }: Props) {
   const { id } = await params;
+  await hydrateSources();
   const t = getTitle(id);
   if (!t) notFound();
 

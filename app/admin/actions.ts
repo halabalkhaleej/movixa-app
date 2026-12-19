@@ -4,7 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
 import crypto from 'node:crypto';
-import { db, type SourceRow } from '@/lib/db';
+import { db, persistSources, type SourceRow } from '@/lib/db';
 import { createSession, currentAdmin, ensureAdmin, verifyPassword, SESSION_COOKIE } from '@/lib/auth';
 import { verifySource, type LicenseBasis } from '@/lib/sources';
 
@@ -69,6 +69,7 @@ export async function addSourceAction(formData: FormData) {
       result.error ?? null
     );
 
+  await persistSources();
   revalidatePath('/admin');
   redirect(`/admin?msg=${result.ok ? 'saved' : 'rejected'}`);
 }
@@ -111,6 +112,7 @@ export async function recheckAllAction() {
       .prepare('INSERT INTO source_checks (source_id, ok, http_status, latency_ms, error) VALUES (?,?,?,?,?)')
       .run(row.id, result.ok ? 1 : 0, result.httpStatus ?? null, result.latencyMs ?? null, result.error ?? null);
   }
+  await persistSources();
   revalidatePath('/admin');
   redirect(`/admin?msg=rechecked&n=${rows.length}`);
 }
@@ -157,6 +159,7 @@ export async function discoverAction(formData: FormData) {
       );
     saved++;
   }
+  await persistSources();
   revalidatePath('/admin');
   redirect(`/admin?msg=discovered&n=${saved}`);
 }
@@ -173,6 +176,7 @@ export async function toggleSourceAction(formData: FormData) {
     row.enabled ? 'أوقفه المشرف' : null,
     id
   );
+  await persistSources();
   revalidatePath('/admin');
   revalidatePath('/watch');
   redirect(`/admin?msg=${row.enabled ? 'stopped' : 'enabled'}`);
@@ -196,6 +200,7 @@ export async function setPrimaryAction(formData: FormData) {
       .run(row.title_id, row.episode_id, row.episode_id);
     db().prepare("UPDATE sources SET role = 'primary' WHERE id = ?").run(row.id);
   });
+  await persistSources();
   tx();
   revalidatePath('/admin');
   revalidatePath('/watch');
@@ -206,6 +211,7 @@ export async function deleteSourceAction(formData: FormData) {
   const admin = await currentAdmin();
   if (!admin) redirect('/admin?error=1');
   const id = String(formData.get('id') || '');
+  await persistSources();
   db().prepare('DELETE FROM sources WHERE id = ?').run(id);
   revalidatePath('/admin');
   revalidatePath('/watch');
@@ -253,6 +259,7 @@ export async function editSourceAction(formData: FormData) {
       .prepare('UPDATE sources SET rights_evidence=?, rights_url=? WHERE id=?')
       .run(rightsEvidence || row.rights_evidence, rightsUrl || row.rights_url, id);
   }
+  await persistSources();
   revalidatePath('/admin');
   revalidatePath('/watch');
   redirect('/admin?msg=edited');

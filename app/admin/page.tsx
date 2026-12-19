@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { db, type SourceRow } from '@/lib/db';
+import { db, hydrateSources, type SourceRow } from '@/lib/db';
 import { currentAdmin, ensureAdmin } from '@/lib/auth';
 import { LICENSE_LABELS, type LicenseBasis } from '@/lib/sources';
 import { addSourceAction, deleteSourceAction, discoverAction, editSourceAction, loginAction, logoutAction, recheckAction, recheckAllAction, setPrimaryAction, toggleSourceAction } from './actions';
@@ -15,6 +15,7 @@ export default async function AdminPage({
   searchParams: Promise<{ error?: string; msg?: string; n?: string }>;
 }) {
   ensureAdmin();
+  await hydrateSources();
   const admin = await currentAdmin();
   const sp = await searchParams;
 

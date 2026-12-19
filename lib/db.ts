@@ -162,3 +162,44 @@ export type SourceRow = {
   last_checked_at: string | null;
   added_at: string;
 };
+
+/* ---------------- durable mirror (Postgres) ---------------- */
+
+let hydrated = false;
+
+/** Restores the source set from Postgres when the local store is empty (a fresh deploy). */
+export async function hydrateSources() {
+  if (hydrated) return;
+  hydrated = true;
+  const { loadSourcesSnapshot, durableEnabled } = await import('@/lib/durable');
+  if (!durableEnabled) return;
+  const snapshot = await loadSourcesSnapshot();
+  if (!snapshot?.length) return;
+  const d = db();
+  const localCount = (d.prepare('SELECT count(*) AS c FROM sources').get() as { c: number }).c;
+  if (localCount > 0) return;
+  const insert = d.prepare(`
+    INSERT OR REPLACE INTO sources (id, title_id, episode_id, kind, url, provider, license_basis, license_note,
+      embed_allowed, status, enabled, role, check_status, rights_evidence, rights_url, http_status, content_type,
+      latency_ms, quality, rank, last_error, last_checked_at)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`);
+  const tx = d.transaction(() => {
+    for (const r of snapshot) {
+      insert.run(
+        r.id, r.title_id, r.episode_id, r.kind, r.url, r.provider, r.license_basis, r.license_note,
+        r.kind === 'iframe' ? 1 : 0, r.status ?? 'ok', r.enabled ?? 1, r.role ?? 'fallback',
+        r.check_status ?? 'ok', r.rights_evidence ?? null, r.rights_url ?? null, null, null,
+        r.latency_ms ?? null, r.quality ?? null, r.rank ?? 0, r.last_error ?? null, r.last_checked_at ?? null
+      );
+    }
+  });
+  tx();
+}
+
+/** Mirrors the current source set to Postgres. Called after every admin change. */
+export async function persistSources() {
+  const { saveSourcesSnapshot, durableEnabled } = await import('@/lib/durable');
+  if (!durableEnabled) return false;
+  const rows = db().prepare('SELECT * FROM sources').all() as Record<string, unknown>[];
+  return saveSourcesSnapshot(rows as never);
+}

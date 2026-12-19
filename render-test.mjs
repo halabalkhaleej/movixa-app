@@ -1,0 +1,15 @@
+import puppeteer from 'puppeteer-core';
+const BASE='https://movixa-app-wi76.onrender.com';
+const b = await puppeteer.launch({ executablePath:'/usr/bin/google-chrome', headless:'new', args:['--no-sandbox','--disable-gpu','--lang=ar'] });
+const p = await b.newPage();
+await p.setViewport({width:1440,height:1100,deviceScaleFactor:2});
+const t0=Date.now();
+await p.goto(BASE+'/admin',{waitUntil:'networkidle2',timeout:180000});
+console.log('admin loaded in', Math.round((Date.now()-t0)/1000)+'s', '| url:', p.url());
+await p.type('input[type=password]', process.argv[2]);
+await p.evaluate(() => { const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='دخول'); if(b) b.click(); });
+await new Promise(r=>setTimeout(r,6000));
+const rows = await p.evaluate(()=>document.querySelectorAll('tbody tr').length);
+console.log('rows after login:', rows);
+await p.screenshot({path:'/downloads/movixa/render-admin.png'});
+await b.close();
