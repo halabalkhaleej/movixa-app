@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { db, type SourceRow } from '@/lib/db';
+import { db, persistSources, type SourceRow } from '@/lib/db';
 import { verifySource, type LicenseBasis } from '@/lib/sources';
 
 /**
@@ -18,6 +18,7 @@ export async function POST(req: Request) {
 
   let ok = 0;
   let broken = 0;
+  const brokenIds: string[] = [];
   for (const row of rows) {
     const r = await verifySource(row.url, row.license_basis as LicenseBasis, row.license_note ?? undefined);
     db()
@@ -29,7 +30,13 @@ export async function POST(req: Request) {
     db()
       .prepare('INSERT INTO source_checks (source_id, ok, http_status, latency_ms, error) VALUES (?,?,?,?,?)')
       .run(row.id, r.ok ? 1 : 0, r.httpStatus ?? null, r.latencyMs ?? null, r.error ?? null);
-    r.ok ? ok++ : broken++;
+    if (r.ok) ok++;
+    else {
+      broken++;
+      brokenIds.push(row.id);
+    }
   }
-  return NextResponse.json({ checked: rows.length, ok, broken });
+  // The verdicts only matter if they survive a redeploy: mirror the set to Postgres.
+  const persisted = await persistSources();
+  return NextResponse.json({ checked: rows.length, ok, broken, brokenIds, persisted });
 }
