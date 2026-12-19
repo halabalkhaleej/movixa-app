@@ -167,7 +167,7 @@ export type SourceRow = {
 
 let hydrated = false;
 
-/** Restores the source set from Postgres when the local store is empty (a fresh deploy). */
+/** Replaces the local source set with the durable one from Postgres (the seed is only a first-boot fallback). */
 export async function hydrateSources() {
   if (hydrated) return;
   hydrated = true;
@@ -176,19 +176,18 @@ export async function hydrateSources() {
   const snapshot = await loadSourcesSnapshot();
   if (!snapshot?.length) return;
   const d = db();
-  const localCount = (d.prepare('SELECT count(*) AS c FROM sources').get() as { c: number }).c;
-  if (localCount > 0) return;
   const insert = d.prepare(`
     INSERT OR REPLACE INTO sources (id, title_id, episode_id, kind, url, provider, license_basis, license_note,
-      embed_allowed, status, enabled, role, check_status, rights_evidence, rights_url, http_status, content_type,
-      latency_ms, quality, rank, last_error, last_checked_at)
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`);
+      embed_allowed, status, enabled, role, check_status, rights_evidence, rights_url, latency_ms, quality, rank,
+      last_error, last_checked_at)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`);
   const tx = d.transaction(() => {
+    d.prepare('DELETE FROM sources').run();
     for (const r of snapshot) {
       insert.run(
         r.id, r.title_id, r.episode_id, r.kind, r.url, r.provider, r.license_basis, r.license_note,
         r.kind === 'iframe' ? 1 : 0, r.status ?? 'ok', r.enabled ?? 1, r.role ?? 'fallback',
-        r.check_status ?? 'ok', r.rights_evidence ?? null, r.rights_url ?? null, null, null,
+        r.check_status ?? 'ok', r.rights_evidence ?? null, r.rights_url ?? null,
         r.latency_ms ?? null, r.quality ?? null, r.rank ?? 0, r.last_error ?? null, r.last_checked_at ?? null
       );
     }
