@@ -4,7 +4,8 @@ export const site = {
   tagline: 'سينما عربية وعالمية… بلا حساب وبلا اشتراك',
   description:
     'منصة MOVIXA لمشاهدة الأفلام والمسلسلات العربية والأجنبية: مكتبة منظمة، صفحات لكل عمل، وبحث سريع. مجانية بالكامل ولا تتطلب تسجيل حساب.',
-  url: 'https://movixa.example',
+  // Canonical address of the running app. Overridable so a custom domain needs no code change.
+  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://movixa-app-wi76.onrender.com',
   locale: 'ar',
 };
 
