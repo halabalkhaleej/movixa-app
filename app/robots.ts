@@ -1,0 +1,10 @@
+import type { MetadataRoute } from 'next';
+import { site } from '@/lib/brand';
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: [{ userAgent: '*', allow: '/', disallow: ['/list'] }],
+    sitemap: `${site.url}/sitemap.xml`,
+    host: site.url,
+  };
+}

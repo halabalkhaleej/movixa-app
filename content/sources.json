@@ -1,0 +1,570 @@
+{
+ "ia-Sita_Sings_the_Blues": {
+  "title": [
+   {
+    "id": "ia-Sita_Sings_the_Blues:main:ings_the_Blues_1080p.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/Sita_Sings_the_Blues/Sita_Sings_the_Blues_1080p.mp4",
+    "quality": 1080,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ },
+ "ia-series-the-beverly-hillbillies": {
+  "title": [],
+  "episodes": {
+   "ia-series-the-beverly-hillbillies-s1e2": [
+    {
+     "id": "ia-series-the-beverly-hillbillies:ia-series-the-beverly-hillbillies-s1e2:nysSpringTonic_512kb.mp4",
+     "kind": "mp4",
+     "url": "https://archive.org/download/TheBeverlyHillbillies-GrannysSpringTonic-Ep1x27/TheBeverlyHillbillies127-GrannysSpringTonic_512kb.mp4",
+     "quality": 720,
+     "provider": "archive.org",
+     "license_basis": "public-domain"
+    }
+   ],
+   "ia-series-the-beverly-hillbillies-s1e8": [
+    {
+     "id": "ia-series-the-beverly-hillbillies:ia-series-the-beverly-hillbillies-s1e8:ampettsInCourt_512kb.mp4",
+     "kind": "mp4",
+     "url": "https://archive.org/download/TheBeverlyHillbillies-TheClampettsInCourt-Ep1x32/TheBeverlyHillbillies132-TheClampettsInCourt_512kb.mp4",
+     "quality": 720,
+     "provider": "archive.org",
+     "license_basis": "public-domain"
+    }
+   ],
+   "ia-series-the-beverly-hillbillies-s1e1": [
+    {
+     "id": "ia-series-the-beverly-hillbillies:ia-series-the-beverly-hillbillies-s1e1:5-JedBuysStock_512kb.mp4",
+     "kind": "mp4",
+     "url": "https://archive.org/download/TheBeverlyHillbillies-JedBuysStock-Ep.1x05/TheBeverlyHillbillies105-JedBuysStock_512kb.mp4",
+     "quality": 720,
+     "provider": "archive.org",
+     "license_basis": "public-domain"
+    }
+   ],
+   "ia-series-the-beverly-hillbillies-s1e4": [
+    {
+     "id": "ia-series-the-beverly-hillbillies:ia-series-the-beverly-hillbillies-s1e4:-EllyNeedsAMaw_512kb.mp4",
+     "kind": "mp4",
+     "url": "https://archive.org/download/TheBeverlyHillbillies-EllyNeedsAMaw-Ep2x12/TheBeverlyHillbillies212-EllyNeedsAMaw_512kb.mp4",
+     "quality": 720,
+     "provider": "archive.org",
+     "license_basis": "public-domain"
+    }
+   ],
+   "ia-series-the-beverly-hillbillies-s1e3": [
+    {
+     "id": "ia-series-the-beverly-hillbillies:ia-series-the-beverly-hillbillies-s1e3:t%20the%20Cabin%20HQ.mp4",
+     "kind": "mp4",
+     "url": "https://archive.org/download/thebeverlyhillbilliesmeanwhilebackatthecabinhq/The%20Beverly%20Hillbillies%20-%20Meanwhile%2C%20Back%20at%20the%20Cabin%20HQ.mp4",
+     "quality": 720,
+     "provider": "archive.org",
+     "license_basis": "public-domain"
+    }
+   ],
+   "ia-series-the-beverly-hillbillies-s1e7": [
+    {
+     "id": "ia-series-the-beverly-hillbillies:ia-series-the-beverly-hillbillies-s1e7:02e03_Grannys_Garden.mp4",
+     "kind": "mp4",
+     "url": "https://archive.org/download/s02e03_Grannys_Garden/s02e03_Grannys_Garden.mp4",
+     "quality": 720,
+     "provider": "archive.org",
+     "license_basis": "public-domain"
+    }
+   ],
+   "ia-series-the-beverly-hillbillies-s1e6": [
+    {
+     "id": "ia-series-the-beverly-hillbillies:ia-series-the-beverly-hillbillies-s1e6:Hillbillies%20(1993).mp4",
+     "kind": "mp4",
+     "url": "https://archive.org/download/elly-may-clampett-vs-derek-scenes-from-the-beverly-hillbillies-1993/Elly%20May%20Clampett%20vs%20Derek%20scenes%20from%20The%20Beverly%20Hillbillies%20(1993).mp4",
+     "quality": 720,
+     "provider": "archive.org",
+     "license_basis": "public-domain"
+    }
+   ],
+   "ia-series-the-beverly-hillbillies-s1e5": [
+    {
+     "id": "ia-series-the-beverly-hillbillies:ia-series-the-beverly-hillbillies-s1e5:3108b15c5179948-360p.mp4",
+     "kind": "mp4",
+     "url": "https://archive.org/download/1ce-6aa-4d-1419f-3ea-53108b-15c-5179948-360p/1ce6aa4d1419f3ea53108b15c5179948-360p.mp4",
+     "quality": 360,
+     "provider": "archive.org",
+     "license_basis": "public-domain"
+    }
+   ]
+  }
+ },
+ "ia-reefer_madness1938": {
+  "title": [
+   {
+    "id": "ia-reefer_madness1938:main:8/reefer_madness1938.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/reefer_madness1938/reefer_madness1938.mp4",
+    "quality": 720,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ },
+ "ia-20000LeaguesUndertheSea": {
+  "title": [
+   {
+    "id": "ia-20000LeaguesUndertheSea:main:_Under_the_Sea_512kb.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/20000LeaguesUndertheSea/20000_Leagues_Under_the_Sea_512kb.mp4",
+    "quality": 720,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ },
+ "ia-DasKabinettdesDoktorCaligariTheCabinetofDrCaligari": {
+  "title": [
+   {
+    "id": "ia-DasKabinettdesDoktorCaligariTheCabinetofDrCaligari:main:f_Dr._Caligari_512kb.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/DasKabinettdesDoktorCaligariTheCabinetofDrCaligari/The_Cabinet_of_Dr._Caligari_512kb.mp4",
+    "quality": 720,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ },
+ "ia-series-sherlock-holmes": {
+  "title": [],
+  "episodes": {
+   "ia-series-sherlock-holmes-s1e6": [
+    {
+     "id": "ia-series-sherlock-holmes:ia-series-sherlock-holmes-s1e6:0%2C%20WEB%20''ARF''.mp4",
+     "kind": "mp4",
+     "url": "https://archive.org/download/sherlock-holmes-1955-s-01-e-24-the-case-of-the-night-train-riddle-web-arf/Sherlock%20Holmes%201955%20S01E24%20The%20Case%20of%20the%20Night%20Train%20Riddle%20%2C%20WEB%20''ARF''.mp4",
+     "quality": 720,
+     "provider": "archive.org",
+     "license_basis": "public-domain"
+    }
+   ],
+   "ia-series-sherlock-holmes-s1e1": [
+    {
+     "id": "ia-series-sherlock-holmes:ia-series-sherlock-holmes-s1e1:test%20Case%20(1932).mp4",
+     "kind": "mp4",
+     "url": "https://archive.org/download/the-sign-of-four-sherlock-holmes-greatest-case-1932/The%20Sign%20of%20Four%20Sherlock%20Holmes'%20Greatest%20Case%20(1932).mp4",
+     "quality": 720,
+     "provider": "archive.org",
+     "license_basis": "public-domain"
+    }
+   ],
+   "ia-series-sherlock-holmes-s1e3": [
+    {
+     "id": "ia-series-sherlock-holmes:ia-series-sherlock-holmes-s1e3:%20Sherlock%20Holmes.mp4",
+     "kind": "mp4",
+     "url": "https://archive.org/download/tom-and-jerry-meet-sherlock-holmes-2010_202510/Tom%20and%20Jerry%20Meet%20Sherlock%20Holmes.mp4",
+     "quality": 720,
+     "provider": "archive.org",
+     "license_basis": "public-domain"
+    }
+   ],
+   "ia-series-sherlock-holmes-s1e4": [
+    {
+     "id": "ia-series-sherlock-holmes:ia-series-sherlock-holmes-s1e4:0Washington%20(1943).mp4",
+     "kind": "mp4",
+     "url": "https://archive.org/download/sherlock-holmes-in-washington-1943/Sherlock%20Holmes%20in%20Washington%20(1943).mp4",
+     "quality": 720,
+     "provider": "archive.org",
+     "license_basis": "public-domain"
+    }
+   ],
+   "ia-series-sherlock-holmes-s1e8": [
+    {
+     "id": "ia-series-sherlock-holmes:ia-series-sherlock-holmes-s1e8:l/TheCaseofLadyBeryl.mp4",
+     "kind": "mp4",
+     "url": "https://archive.org/download/SherlockHolmes-TheCaseofLadyBeryl/TheCaseofLadyBeryl.mp4",
+     "quality": 720,
+     "provider": "archive.org",
+     "license_basis": "public-domain"
+    }
+   ],
+   "ia-series-sherlock-holmes-s1e2": [
+    {
+     "id": "ia-series-sherlock-holmes:ia-series-sherlock-holmes-s1e2:%20In%20Green%201945.mp4",
+     "kind": "mp4",
+     "url": "https://archive.org/download/the-woman-in-green-1945_202507/The%20Woman%20In%20Green%201945.mp4",
+     "quality": 720,
+     "provider": "archive.org",
+     "license_basis": "public-domain"
+    }
+   ],
+   "ia-series-sherlock-holmes-s1e5": [
+    {
+     "id": "ia-series-sherlock-holmes:ia-series-sherlock-holmes-s1e5:20Internet%20Archive.mp4",
+     "kind": "mp4",
+     "url": "https://archive.org/download/SherlockHolmes1916/Sherlock%20Holmes%20(1916)%20Internet%20Archive.mp4",
+     "quality": 720,
+     "provider": "archive.org",
+     "license_basis": "public-domain"
+    }
+   ],
+   "ia-series-sherlock-holmes-s1e7": [
+    {
+     "id": "ia-series-sherlock-holmes:ia-series-sherlock-holmes-s1e7:01942.%20Subtitulada.mp4",
+     "kind": "mp4",
+     "url": "https://archive.org/download/sherlockholmesyelarmasecreta.1942.subtitulada/Sherlock%20Holmes%20y%20el%20arma%20secreta.%201942.%20Subtitulada.mp4",
+     "quality": 720,
+     "provider": "archive.org",
+     "license_basis": "public-domain"
+    }
+   ]
+  }
+ },
+ "ia-TheStranger_0": {
+  "title": [
+   {
+    "id": "ia-TheStranger_0:main:anger_0/The_Stranger.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/TheStranger_0/The_Stranger.mp4",
+    "quality": 720,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ },
+ "ia-his_girl_friday": {
+  "title": [
+   {
+    "id": "ia-his_girl_friday:main:iday/his_girl_friday.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/his_girl_friday/his_girl_friday.mp4",
+    "quality": 720,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   },
+   {
+    "id": "ia-his_girl_friday:main:y/his_girl_friday.ia.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/his_girl_friday/his_girl_friday.ia.mp4",
+    "quality": 480,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ },
+ "ia-ThePhantomoftheOpera": {
+  "title": [
+   {
+    "id": "ia-ThePhantomoftheOpera:main:m_of_the_Opera_512kb.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/ThePhantomoftheOpera/Phantom_of_the_Opera_512kb.mp4",
+    "quality": 720,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ },
+ "ia-ScarletStreet": {
+  "title": [
+   {
+    "id": "ia-ScarletStreet:main:treet/Scarlet_Street.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/ScarletStreet/Scarlet_Street.mp4",
+    "quality": 720,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ },
+ "ia-lost_world": {
+  "title": [
+   {
+    "id": "ia-lost_world:main:ost_world/lost_world.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/lost_world/lost_world.mp4",
+    "quality": 720,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ },
+ "ia-charlie_chaplin_film_fest": {
+  "title": [
+   {
+    "id": "ia-charlie_chaplin_film_fest:main:ie_chaplin_film_fest.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/charlie_chaplin_film_fest/charlie_chaplin_film_fest.mp4",
+    "quality": 720,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ },
+ "ia-abraham_lincoln": {
+  "title": [
+   {
+    "id": "ia-abraham_lincoln:main:coln/abraham_lincoln.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/abraham_lincoln/abraham_lincoln.mp4",
+    "quality": 720,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ },
+ "ia-gullivers_travels1939": {
+  "title": [
+   {
+    "id": "ia-gullivers_travels1939:main:ullivers_travels1939.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/gullivers_travels1939/gullivers_travels1939.mp4",
+    "quality": 720,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ },
+ "ia-AsYouLikeIt1936": {
+  "title": [
+   {
+    "id": "ia-AsYouLikeIt1936:main:keIt1936/AsYouLikeIt.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/AsYouLikeIt1936/AsYouLikeIt.mp4",
+    "quality": 720,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ },
+ "ia-house_on_haunted_hill_ipod": {
+  "title": [
+   {
+    "id": "ia-house_on_haunted_hill_ipod:main:ouse_on_haunted_hill.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/house_on_haunted_hill_ipod/house_on_haunted_hill.mp4",
+    "quality": 720,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ },
+ "ia-DiaryofaNudist": {
+  "title": [
+   {
+    "id": "ia-DiaryofaNudist:main:udist/DiaryofaNudist.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/DiaryofaNudist/DiaryofaNudist.mp4",
+    "quality": 720,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ },
+ "ia-JungleBook": {
+  "title": [
+   {
+    "id": "ia-JungleBook:main:ngleBook/Jungle_Book.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/JungleBook/Jungle_Book.mp4",
+    "quality": 720,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ },
+ "ia-mclintok_widescreen": {
+  "title": [
+   {
+    "id": "ia-mclintok_widescreen:main:widescreen/McLintock.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/mclintok_widescreen/McLintock.mp4",
+    "quality": 720,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ },
+ "ia-my_favorite_brunette": {
+  "title": [
+   {
+    "id": "ia-my_favorite_brunette:main:my_favorite_brunette.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/my_favorite_brunette/my_favorite_brunette.mp4",
+    "quality": 720,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ },
+ "ia-VoyagetothePlanetofPrehistoricWomen": {
+  "title": [
+   {
+    "id": "ia-VoyagetothePlanetofPrehistoricWomen:main:etofPrehistoricWomen.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/VoyagetothePlanetofPrehistoricWomen/VoyagetothePlanetofPrehistoricWomen.mp4",
+    "quality": 720,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ },
+ "ia-BloodyPitOfHorror": {
+  "title": [
+   {
+    "id": "ia-BloodyPitOfHorror:main:or/BloodyPitOfHorror.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/BloodyPitOfHorror/BloodyPitOfHorror.mp4",
+    "quality": 720,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ },
+ "ia-suddenly": {
+  "title": [
+   {
+    "id": "ia-suddenly:main:ad/suddenly/suddenly.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/suddenly/suddenly.mp4",
+    "quality": 720,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ },
+ "ia-The_Pied_Piper_of_Hamelin": {
+  "title": [
+   {
+    "id": "ia-The_Pied_Piper_of_Hamelin:main:iper_of_Hamelin/pied.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/The_Pied_Piper_of_Hamelin/pied.mp4",
+    "quality": 720,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ },
+ "ia-dressed_to_kill": {
+  "title": [
+   {
+    "id": "ia-dressed_to_kill:main:kill/dressed_to_kill.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/dressed_to_kill/dressed_to_kill.mp4",
+    "quality": 720,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ },
+ "ia-sex_madness_ACM": {
+  "title": [
+   {
+    "id": "ia-sex_madness_ACM:main:ness_ACM/sex_madness.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/sex_madness_ACM/sex_madness.mp4",
+    "quality": 720,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ },
+ "ia-royal_wedding": {
+  "title": [
+   {
+    "id": "ia-royal_wedding:main:edding/royal_wedding.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/royal_wedding/royal_wedding.mp4",
+    "quality": 720,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ },
+ "ia-tarzans_revenge": {
+  "title": [
+   {
+    "id": "ia-tarzans_revenge:main:enge/tarzans_revenge.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/tarzans_revenge/tarzans_revenge.mp4",
+    "quality": 720,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ },
+ "ia-Grave_of_the_Vampire_movie": {
+  "title": [
+   {
+    "id": "ia-Grave_of_the_Vampire_movie:main:Grave-of-the-Vampire.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/Grave_of_the_Vampire_movie/Grave-of-the-Vampire.mp4",
+    "quality": 720,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ },
+ "ia-nazi_concentration_camps": {
+  "title": [
+   {
+    "id": "ia-nazi_concentration_camps:main:_concentration_camps.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/nazi_concentration_camps/nazi_concentration_camps.mp4",
+    "quality": 720,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ },
+ "ia-sex_madness": {
+  "title": [
+   {
+    "id": "ia-sex_madness:main:_madness/sex_madness.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/sex_madness/sex_madness.mp4",
+    "quality": 720,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ },
+ "ia-Killers_from_space": {
+  "title": [
+   {
+    "id": "ia-Killers_from_space:main:e/Killers_from_space.mp4",
+    "kind": "mp4",
+    "url": "https://archive.org/download/Killers_from_space/Killers_from_space.mp4",
+    "quality": 720,
+    "provider": "archive.org",
+    "license_basis": "public-domain"
+   }
+  ],
+  "episodes": {}
+ }
+}
