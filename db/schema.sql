@@ -100,6 +100,15 @@ CREATE TABLE IF NOT EXISTS views (
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+CREATE TABLE IF NOT EXISTS visits (
+  id TEXT PRIMARY KEY,
+  path TEXT NOT NULL,
+  title_id TEXT,
+  session_id TEXT NOT NULL,
+  kind TEXT NOT NULL DEFAULT 'view',
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
 CREATE INDEX IF NOT EXISTS idx_sources_title ON sources(title_id, episode_id, rank DESC);
 CREATE INDEX IF NOT EXISTS idx_episodes_title ON episodes(title_id, season_number, number);
 CREATE INDEX IF NOT EXISTS idx_checks_source ON source_checks(source_id, checked_at DESC);

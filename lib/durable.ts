@@ -82,3 +82,83 @@ export async function loadSourcesSnapshot(): Promise<SourceSnapshotRow[] | null>
 }
 
 export const durableEnabled = Boolean(url);
+
+/* ---------------- visitor counting ---------------- */
+
+export type VisitRow = {
+  id: string;
+  path: string;
+  title_id: string | null;
+  session_id: string;
+  kind: 'view' | 'play';
+  created_at: string;
+};
+
+async function ensureVisits(p: Pool) {
+  await p.query(`CREATE TABLE IF NOT EXISTS movixa_visits (
+    id text PRIMARY KEY,
+    path text NOT NULL,
+    title_id text,
+    session_id text NOT NULL,
+    kind text NOT NULL,
+    created_at timestamptz NOT NULL
+  )`);
+  await p.query('CREATE INDEX IF NOT EXISTS movixa_visits_created_idx ON movixa_visits (created_at)');
+}
+
+export async function recordVisit(row: VisitRow): Promise<boolean> {
+  const p = getPool();
+  if (!p) return false;
+  try {
+    await ensureVisits(p);
+    await p.query(
+      `INSERT INTO movixa_visits (id, path, title_id, session_id, kind, created_at)
+       VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT (id) DO NOTHING`,
+      [row.id, row.path, row.title_id, row.session_id, row.kind, row.created_at]
+    );
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export type VisitStats = {
+  todaySessions: number;
+  todayViews: number;
+  todayPlays: number;
+  totalSessions: number;
+  totalViews: number;
+  totalPlays: number;
+  days: { day: string; sessions: number; views: number }[];
+};
+
+export async function visitStats(): Promise<VisitStats | null> {
+  const p = getPool();
+  if (!p) return null;
+  try {
+    await ensureVisits(p);
+    const totals = await p.query(`SELECT
+      count(DISTINCT session_id) FILTER (WHERE created_at >= date_trunc('day', now())) AS today_sessions,
+      count(*) FILTER (WHERE kind = 'view' AND created_at >= date_trunc('day', now())) AS today_views,
+      count(*) FILTER (WHERE kind = 'play' AND created_at >= date_trunc('day', now())) AS today_plays,
+      count(DISTINCT session_id) AS total_sessions,
+      count(*) FILTER (WHERE kind = 'view') AS total_views,
+      count(*) FILTER (WHERE kind = 'play') AS total_plays
+      FROM movixa_visits`);
+    const days = await p.query(`SELECT to_char(date_trunc('day', created_at), 'YYYY-MM-DD') AS day,
+      count(DISTINCT session_id) AS sessions, count(*) FILTER (WHERE kind='view') AS views
+      FROM movixa_visits GROUP BY 1 ORDER BY 1 DESC LIMIT 14`);
+    const t = totals.rows[0];
+    return {
+      todaySessions: Number(t.today_sessions),
+      todayViews: Number(t.today_views),
+      todayPlays: Number(t.today_plays),
+      totalSessions: Number(t.total_sessions),
+      totalViews: Number(t.total_views),
+      totalPlays: Number(t.total_plays),
+      days: days.rows.map((r: any) => ({ day: r.day, sessions: Number(r.sessions), views: Number(r.views) })),
+    };
+  } catch {
+    return null;
+  }
+}

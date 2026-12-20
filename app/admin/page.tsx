@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { db, hydrateSources, type SourceRow } from '@/lib/db';
+import { visitStats } from '@/lib/durable';
 import { currentAdmin, ensureAdmin } from '@/lib/auth';
 import { LICENSE_LABELS, type LicenseBasis } from '@/lib/sources';
 import { addSourceAction, deleteSourceAction, discoverAction, editSourceAction, loginAction, logoutAction, recheckAction, recheckAllAction, setPrimaryAction, toggleSourceAction } from './actions';
@@ -60,6 +61,7 @@ export default async function AdminPage({
         (SELECT count(*) FROM titles) AS titles`
     )
     .get() as Record<string, number>;
+  const visits = await visitStats();
   const titles = db().prepare('SELECT id, title, kind FROM titles ORDER BY title LIMIT 400').all() as {
     id: string;
     title: string;
@@ -116,6 +118,46 @@ export default async function AdminPage({
           </div>
         ))}
       </div>
+
+      <section className="mt-8 rounded-2xl border border-line bg-surface/50 p-5">
+        <h2 className="text-[14px] font-semibold text-fog">الزيارات</h2>
+        {visits ? (
+          <>
+            <p className="mt-1 text-[12px] leading-6 text-muted">
+              الزيارة تُحسب مرة لكل صفحة في الجلسة، والجلسة معرّف عشوائي في كوكي أول طرف، ولا يُخزَّن أي شيء آخر عن الزائر.
+            </p>
+            <div className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-6">
+              {[
+                ['اليوم: جلسات', visits.todaySessions],
+                ['اليوم: مشاهدات', visits.todayViews],
+                ['اليوم: تشغيل', visits.todayPlays],
+                ['الإجمالي: جلسات', visits.totalSessions],
+                ['الإجمالي: مشاهدات', visits.totalViews],
+                ['الإجمالي: تشغيل', visits.totalPlays],
+              ].map(([label, value]) => (
+                <div key={String(label)} className="bg-ink-2/80 px-4 py-3.5 text-center">
+                  <div className="text-[18px] font-bold text-fog">{String(value)}</div>
+                  <div className="mt-0.5 text-[11px] text-muted">{label}</div>
+                </div>
+              ))}
+            </div>
+            {visits.days.length ? (
+              <div className="mt-4 space-y-1 text-[12px] text-muted">
+                {visits.days.slice(0, 7).map((d) => (
+                  <div key={d.day} className="flex justify-between border-b border-line/60 pb-1">
+                    <span>{d.day}</span>
+                    <span className="text-fog">{d.sessions} جلسة · {d.views} مشاهدة</span>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="mt-4 text-[12px] text-muted">لا زيارات مسجّلة بعد.</p>
+            )}
+          </>
+        ) : (
+          <p className="mt-1 text-[12px] leading-6 text-muted">عدّاد الزيارات غير متصل بقاعدة البيانات بعد.</p>
+        )}
+      </section>
 
       <section className="mt-8 rounded-2xl border border-line bg-surface/50 p-5">
         <h2 className="text-[14px] font-semibold text-fog">اكتشاف تلقائي</h2>

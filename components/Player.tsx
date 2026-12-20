@@ -44,6 +44,13 @@ export default function Player({
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ titleId, episodeId }),
     }).catch(() => {});
+    // A play is counted separately from a page view, and survives redeploys (Postgres).
+    fetch('/api/track', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ path: window.location.pathname, titleId, kind: 'play' }),
+      keepalive: true,
+    }).catch(() => {});
   };
 
   useEffect(() => {
