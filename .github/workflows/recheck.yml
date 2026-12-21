@@ -6,6 +6,9 @@ name: recheck-sources
 on:
   schedule:
     - cron: '17 */6 * * *'
+  # Every deploy is a cold start on a free instance, so re-verify right after one lands too.
+  push:
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
