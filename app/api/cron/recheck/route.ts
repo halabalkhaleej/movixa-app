@@ -6,6 +6,8 @@ import { verifySource, type LicenseBasis } from '@/lib/sources';
  * Scheduled re-review of every stored source. Call with the cron token:
  *   curl -X POST -H "x-cron-token: $MOVIXA_CRON_TOKEN" https://<host>/api/cron/recheck
  * Broken sources are demoted automatically; recovered ones return to the pool.
+ * A batch is deliberately small: 47 sources verified in one request ran past the caller's timeout on
+ * a slow day, so each call re-checks the ten least-recently-checked sources and the scheduler loops.
  */
 export async function POST(req: Request) {
   const token = process.env.MOVIXA_CRON_TOKEN;
@@ -13,7 +15,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'غير مصرّح' }, { status: 401 });
   }
   const rows = db()
-    .prepare("SELECT * FROM sources WHERE status IN ('ok','broken') ORDER BY last_checked_at IS NULL DESC, last_checked_at ASC LIMIT 60")
+    .prepare("SELECT * FROM sources WHERE status IN ('ok','broken') ORDER BY last_checked_at IS NULL DESC, last_checked_at ASC LIMIT 10")
     .all() as SourceRow[];
 
   let ok = 0;
