@@ -25,15 +25,21 @@ export async function POST(req: Request) {
     const r = await verifySource(row.url, row.license_basis as LicenseBasis, row.license_note ?? undefined);
     // One failed probe is often a slow or rate-limited host, not a dead source: only demote after
     // two consecutive failures, and put a source straight back on the first success.
-    const streak = (row as SourceRow & { fail_streak?: number }).fail_streak ?? 0;
-    const nextStreak = r.ok ? 0 : streak + 1;
+    const extra = row as SourceRow & { fail_streak?: number; last_fail_at?: string | null };
+    const streak = extra.fail_streak ?? 0;
+    // A second strike only counts if it is at least an hour after the first. Two slow probes a minute
+    // apart say nothing about a file; two an hour apart say it is unreliable.
+    const lastFail = extra.last_fail_at ? Date.parse(extra.last_fail_at.replace(' ', 'T') + 'Z') : 0;
+    const freshStrike = !lastFail || Date.now() - lastFail > 60 * 60 * 1000;
+    const nextStreak = r.ok ? 0 : freshStrike ? streak + 1 : Math.max(streak, 1);
+    const lastFailAt = r.ok ? null : freshStrike ? new Date().toISOString().replace('T', ' ').slice(0, 19) : extra.last_fail_at ?? null;
     const status = r.ok ? 'ok' : nextStreak >= 2 ? 'broken' : row.status;
     db()
       .prepare(
         `UPDATE sources SET status=?, http_status=?, content_type=?, latency_ms=?, quality=?, rank=?, last_error=?,
-         fail_streak=?, last_checked_at=datetime('now') WHERE id=?`
+         fail_streak=?, last_fail_at=?, last_checked_at=datetime('now') WHERE id=?`
       )
-      .run(status, r.httpStatus ?? null, r.contentType ?? null, r.latencyMs ?? null, r.quality ?? null, r.rank, r.error ?? null, nextStreak, row.id);
+      .run(status, r.httpStatus ?? null, r.contentType ?? null, r.latencyMs ?? null, r.quality ?? null, r.rank, r.error ?? null, nextStreak, lastFailAt, row.id);
     db()
       .prepare('INSERT INTO source_checks (source_id, ok, http_status, latency_ms, error) VALUES (?,?,?,?,?)')
       .run(row.id, r.ok ? 1 : 0, r.httpStatus ?? null, r.latencyMs ?? null, r.error ?? null);

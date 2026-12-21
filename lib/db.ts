@@ -41,6 +41,7 @@ function migrate(d: Database.Database) {
   add('rights_url', 'TEXT');
   add('disabled_reason', 'TEXT');
   add('fail_streak', 'INTEGER NOT NULL DEFAULT 0');
+  add('last_fail_at', 'TEXT');
   d.exec("UPDATE sources SET check_status = CASE status WHEN 'ok' THEN 'ok' WHEN 'broken' THEN 'broken' ELSE 'unknown' END WHERE check_status = 'unknown'");
   d.exec("UPDATE sources SET role = 'primary' WHERE id IN (SELECT id FROM sources s1 WHERE role='fallback' AND rank = (SELECT MAX(rank) FROM sources s2 WHERE s2.title_id = s1.title_id AND s2.episode_id IS s1.episode_id AND s2.enabled = 1))");
 }
