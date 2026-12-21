@@ -25,8 +25,11 @@ jobs:
           URL="https://movixa-app-wi76.onrender.com/api/cron/recheck"
           echo "POST $URL"
           # A sleeping free instance answers in ~50s; allow for that plus the checks themselves.
-          code=$(curl -sS -o /tmp/body.json -w '%{http_code}' \
-            --max-time 300 --retry 2 --retry-delay 15 --retry-all-errors \
+          # --fail-with-body makes a 502 from the proxy while the free instance boots a retryable
+          # error; without it curl treats 502 as a normal response and the run fails (that is what
+          # happened twice on 20-21 Dec). Cold starts here take 60-90s, so allow five tries.
+          code=$(curl -sS --fail-with-body -o /tmp/body.json -w '%{http_code}' \
+            --max-time 240 --retry 5 --retry-delay 20 --retry-all-errors \
             -X POST -H "x-cron-token: $CRON_TOKEN" "$URL") || code=000
           echo "HTTP $code"
           head -c 2000 /tmp/body.json; echo
