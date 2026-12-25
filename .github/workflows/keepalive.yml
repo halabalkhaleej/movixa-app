@@ -18,16 +18,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Ping the app
+      - name: Keep the instance awake
         run: |
           set -u
           URL="https://movixa-app-wi76.onrender.com/api/ping"
-          for i in 1 2 3; do
-            code=$(curl -sS -o /tmp/ping.json -w '%{http_code} %{time_total}' --max-time 90 \
-              --retry 2 --retry-delay 10 --retry-all-errors "$URL") || code="000 0"
-            echo "try $i: $code"
-            if [ "${code%% *}" = "200" ]; then cat /tmp/ping.json; echo; exit 0; fi
-            sleep 15
+          # GitHub's scheduler can delay a run by many minutes, so each run covers a stretch itself:
+          # five pings four minutes apart, then the next scheduled run takes over.
+          for round in 1 2 3 4 5; do
+            for try in 1 2 3; do
+              code=$(curl -sS -o /tmp/ping.json -w '%{http_code} %{time_total}' --max-time 90 \
+                --retry 2 --retry-delay 10 --retry-all-errors "$URL") || code="000 0"
+              echo "round $round try $try: $code"
+              if [ "${code%% *}" = "200" ]; then break; fi
+              sleep 15
+            done
+            if [ "${code%% *}" != "200" ]; then
+              echo "::error::keep-alive ping did not get a 200 in round $round"
+              exit 1
+            fi
+            if [ "$round" -lt 5 ]; then sleep 240; fi
           done
-          echo "::error::keep-alive ping did not get a 200"
-          exit 1
