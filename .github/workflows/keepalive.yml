@@ -2,10 +2,11 @@ name: keepalive
 
 # The host is a free Render instance that sleeps after ~15 idle minutes, and a sleeping instance
 # answers the first request with a 502 while it boots. A visitor should never see that, so a light
-# endpoint is pinged every ten minutes to keep the service awake. No cost: public repo, tiny request.
+# endpoint is pinged every five minutes to keep the service awake: GitHub's scheduler often delays
+# a run by several minutes, and the host sleeps after fifteen, so five leaves room for that drift. No cost: public repo, tiny request.
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 
 concurrency:
